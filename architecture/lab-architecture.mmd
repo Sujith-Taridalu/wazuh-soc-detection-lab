@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph Host["Apple M2 MacBook Air — 16 GB RAM"]
+        subgraph VMware["VMware Fusion NAT lab"]
+            M["wazuh-soc<br/>Ubuntu 24.04 ARM64<br/>4 vCPU / 8 GiB / 60 GB"]
+            L["linux-endpoint-01<br/>Ubuntu 24.04 ARM64<br/>1 vCPU / 1 GiB / 20 GB"]
+            X["Windows 11 ARM<br/>Phase 2"]
+        end
+    end
+
+    L -->|"Agent 001: journal, auditd,<br/>FIM, inventory, SCA<br/>1514 / 1515"| M
+    X -->|"Sysmon + Security + PowerShell"| M
+    M -->|"Dashboard HTTPS 443"| A["Analyst browser"]
+    M -->|"API 55000"| T["Validation and metrics tooling"]
+
+    subgraph Components["Wazuh central components"]
+        W["Manager"]
+        F["Filebeat"]
+        I["Indexer"]
+        D["Dashboard"]
+        W --> F --> I --> D
+    end
+
+    M --- Components

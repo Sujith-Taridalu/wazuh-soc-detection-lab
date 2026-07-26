@@ -1,0 +1,8 @@
+alert_id,simulation_id,detection_id,event_time,alert_time,agent,rule_id,severity,disposition,triage_seconds,evidence
+ALT-001,SIM-001,DET-01,2026-07-26T16:50:26Z,2026-07-26T16:50:27.951Z,linux-endpoint-01,100100,12,True positive - authorized lab simulation,79,evidence/det-01-live-alert.json
+ALT-002,SIM-002,DET-02,2026-07-26T16:57:54Z,2026-07-26T16:57:56.310Z,linux-endpoint-01,100110,12,True positive - authorized lab simulation,93,evidence/det-02-live-alert.json
+ALT-003,SIM-003,DET-03,2026-07-26T16:58:44Z,2026-07-26T16:58:46.343Z,linux-endpoint-01,100120,12,True positive - authorized lab simulation,43,evidence/det-03-live-alert.json
+ALT-004,SIM-004,DET-08,2026-07-26T17:07:11Z,2026-07-26T17:07:11.739Z,linux-endpoint-01,100130,12,True positive - authorized lab simulation,42,evidence/det-08-live-alert.json
+ALT-005,SIM-005,DET-09,2026-07-26T17:14:59Z,2026-07-26T17:14:59.329Z,linux-endpoint-01,100140,13,True positive - authorized lab simulation,48,evidence/det-09-live-alert.json
+ALT-006,SIM-009,DET-01,2026-07-26T17:25:02Z,2026-07-26T17:25:04.062Z,linux-endpoint-01,100100,12,True positive - post-change regression,51,evidence/det-01-regression-live-alert.json
+ALT-007,SIM-010,DET-01,2026-07-26T17:33:17Z,2026-07-26T17:33:18.107Z,linux-endpoint-01,100100,12,Automated response rollback verified - not human triage,16,evidence/active-response-validation.json

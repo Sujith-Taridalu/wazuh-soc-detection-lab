@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-07-26T17:14:59.329+0000",
+  "event_timestamp": "2026-07-26T17:14:59",
+  "agent": {
+    "id": "001",
+    "name": "linux-endpoint-01",
+    "ip": "192.168.90.133",
+    "labels": {
+      "data_classification": "lab-only",
+      "lab_role": "linux-endpoint"
+    }
+  },
+  "rule": {
+    "id": "100140",
+    "level": 13,
+    "description": "LAB: SSH authorized keys added or modified: /home/socagent/.ssh/authorized_keys",
+    "mitre": {
+      "id": [
+        "T1098.004"
+      ],
+      "technique": [
+        "SSH Authorized Keys"
+      ]
+    }
+  },
+  "syscheck": {
+    "path": "/home/socagent/.ssh/authorized_keys",
+    "mode": "whodata",
+    "event": "modified",
+    "sha256_before": "210e0b2051c6ac9ff620b22b00d19069fee7245fe212f675a6f63550d7d2fb21",
+    "sha256_after": "6a4b5723daa07d4392a5dc793ac8c9ce4d59279c3e9199705ae72e79b04c919b",
+    "diff_status": "Diff truncated due to nodiff configuration; key content not stored in evidence.",
+    "audit": {
+      "login_user": "socagent",
+      "effective_user": "root",
+      "process": "/usr/bin/cp"
+    }
+  },
+  "negative_control": {
+    "path": "/home/socagent/.ssh/lab-note",
+    "default_fim_rule_observed": "550",
+    "custom_rule_100140_hits": 0
+  },
+  "indexer_hit_count_at_verification": 1,
+  "cleanup": {
+    "authorized_keys_sha256_restored": "210e0b2051c6ac9ff620b22b00d19069fee7245fe212f675a6f63550d7d2fb21",
+    "temporary_public_key_removed": true,
+    "control_file_removed": true,
+    "verified": true
+  }
+}

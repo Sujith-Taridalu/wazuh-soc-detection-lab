@@ -1,0 +1,7 @@
+{
+  "source_rule_id": "550",
+  "file": "/etc/wazuh-lab/protected.conf",
+  "event": "modified",
+  "mode": "whodata",
+  "expected_custom_rule_id": "100130"
+}

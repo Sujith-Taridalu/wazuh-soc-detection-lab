@@ -1,0 +1,16 @@
+<!--
+  Lab-owned Wazuh rules.
+  Custom IDs use Wazuh's recommended 100000-120000 range.
+-->
+<group name="local,lab_detection,ssh,">
+  <rule id="100100" level="12">
+    <if_sid>5712</if_sid>
+    <description>LAB: Correlated SSH password guessing against a non-existent account from $(srcip)</description>
+    <mitre>
+      <id>T1110</id>
+      <id>T1021.004</id>
+    </mitre>
+    <group>authentication_failures,brute_force,lab_validated,</group>
+  </rule>
+</group>
+

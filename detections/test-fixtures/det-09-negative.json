@@ -1,0 +1,7 @@
+{
+  "source_rule_id": "550",
+  "file": "/home/socagent/.ssh/lab-note",
+  "event": "modified",
+  "mode": "whodata",
+  "expected_custom_rule_id": null
+}

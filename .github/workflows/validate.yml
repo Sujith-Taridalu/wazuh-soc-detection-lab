@@ -1,0 +1,22 @@
+name: Validate lab records
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/validate_records.py
+      - run: python3 scripts/test_det_08.py
+      - run: python3 scripts/test_det_09.py
+      - run: python3 tests/test_active_response.py
+      - run: python3 scripts/generate_metrics.py --check

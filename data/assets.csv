@@ -1,0 +1,3 @@
+asset_id,hostname,role,os,architecture,ip_address,owner,environment,status,evidence
+AST-001,wazuh-soc,Wazuh all-in-one,Ubuntu 24.04.4 LTS,aarch64,192.168.90.132,Sujith Taridalu,VMware NAT,active,reports/foundation-validation.md
+AST-002,linux-endpoint-01,Monitored Linux endpoint,Ubuntu 24.04.4 LTS,aarch64,192.168.90.133,Sujith Taridalu,VMware NAT,active,reports/linux-endpoint-onboarding.md

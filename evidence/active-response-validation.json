@@ -1,0 +1,32 @@
+{
+  "trigger": {
+    "alert_timestamp": "2026-07-26T17:33:18.107+0000",
+    "rule_id": "100100",
+    "agent": "linux-endpoint-01",
+    "srcip": "192.168.90.132",
+    "srcuser": "lab-det01-invalid"
+  },
+  "configuration": {
+    "command": "lab-stateful-response",
+    "location": "local",
+    "timeout_seconds": 15,
+    "timeout_allowed": true
+  },
+  "allowlist": {
+    "required_rule_id": "100100",
+    "required_srcuser": "lab-det01-invalid",
+    "required_data_classification": "lab-only"
+  },
+  "execution": {
+    "add_log_timestamp": "2026-07-26T17:33:18.129163+00:00",
+    "delete_log_timestamp": "2026-07-26T17:33:34.214625+00:00",
+    "measured_add_to_delete_seconds": 16.085462,
+    "state_write_precedes_add_log": true,
+    "rollback_log": "delete rollback=complete"
+  },
+  "postconditions": {
+    "state_marker_exists": false,
+    "wazuh_agent_active": true,
+    "network_or_account_availability_changed": false
+  }
+}

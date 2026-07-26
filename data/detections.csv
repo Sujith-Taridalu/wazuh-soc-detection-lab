@@ -1,0 +1,10 @@
+detection_id,rule_id,title,data_source,attack_technique,status,positive_fixture,negative_fixture,live_tested,notes
+DET-01,100100,Repeated failed SSH authentication,Linux journal/sshd,T1110|T1021.004,validated,detections/test-fixtures/det-01-positive.log,detections/test-fixtures/det-01-negative.log,true,Positive and negative fixtures plus bounded live simulation passed on Wazuh 4.14.6
+DET-02,100110,Linux sudo group membership change,Linux journal/gpasswd,T1098|T1548.003,validated,detections/test-fixtures/det-02-positive.log,detections/test-fixtures/det-02-negative.log,true,Fixtures and bounded live test passed; synthetic account fully removed
+DET-03,100120,Root crontab persistence modification,Linux journal/crontab,T1053.003,validated,detections/test-fixtures/det-03-positive.log,detections/test-fixtures/det-03-negative.log,true,Fixtures and bounded live test passed; empty root-crontab baseline restored
+DET-04,,Suspicious or encoded PowerShell,Sysmon/PowerShell,T1059.001,planned,,,false,
+DET-05,,Windows local administrator change,Windows Security,T1136.001|T1098,planned,,,false,
+DET-06,,Windows service creation,Sysmon/System,T1543.003,planned,,,false,
+DET-07,,Registry Run-key modification,Sysmon/FIM,T1547.001,planned,,,false,
+DET-08,100130,Protected configuration modification,FIM whodata/report_changes,T1565.001,validated,detections/test-fixtures/det-08-positive.json,detections/test-fixtures/det-08-negative.json,true,Decoded-field tests and live positive/negative path controls passed; baselines restored
+DET-09,100140,SSH authorized keys persistence,FIM whodata/nodiff,T1098.004,validated,detections/test-fixtures/det-09-positive.json,detections/test-fixtures/det-09-negative.json,true,Decoded-field privacy tests and live positive/negative controls passed; original key file restored

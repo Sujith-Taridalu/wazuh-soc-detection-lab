@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-07-26T16:57:56.310+0000",
+  "event_timestamp": "Jul 26 16:57:54",
+  "agent": {
+    "id": "001",
+    "name": "linux-endpoint-01",
+    "ip": "192.168.90.133"
+  },
+  "rule": {
+    "id": "100110",
+    "level": 12,
+    "description": "LAB: User lab-priv-test added to the sudo group by root",
+    "mitre": {
+      "id": [
+        "T1098",
+        "T1548.003"
+      ],
+      "technique": [
+        "Account Manipulation",
+        "Sudo and Sudo Caching"
+      ]
+    }
+  },
+  "data": {
+    "srcuser": "root",
+    "dstuser": "lab-priv-test",
+    "group": "sudo"
+  },
+  "location": "journald",
+  "indexer_hit_count_at_verification": 1,
+  "cleanup_verified": true
+}

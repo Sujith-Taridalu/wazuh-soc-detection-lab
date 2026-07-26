@@ -1,0 +1,23 @@
+# Secrets and generated installer material
+*password*
+*credential*
+*.key
+*.pem
+*.p12
+*.tar
+.env
+.env.*
+secrets/
+
+# Raw security telemetry may contain credentials, tokens, or personal data
+raw-logs/
+evidence/private/
+data/raw/
+
+# Local runtime files
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+work/
+

@@ -1,0 +1,40 @@
+<group name="local,lab_detection,linux,">
+  <rule id="100110" level="12">
+    <if_sid>2961</if_sid>
+    <description>LAB: User $(dstuser) added to the sudo group by $(srcuser)</description>
+    <mitre>
+      <id>T1098</id>
+      <id>T1548.003</id>
+    </mitre>
+    <group>account_manipulation,privilege_escalation,lab_validated,</group>
+  </rule>
+
+  <rule id="100120" level="12">
+    <if_sid>2833</if_sid>
+    <description>LAB: Root crontab modified on $(hostname)</description>
+    <mitre>
+      <id>T1053.003</id>
+    </mitre>
+    <group>persistence,scheduled_task,lab_validated,</group>
+  </rule>
+
+  <rule id="100130" level="12">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/etc/wazuh-lab/protected\.conf$</field>
+    <description>LAB: Protected configuration modified: $(file)</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+    <group>file_integrity,stored_data_manipulation,lab_validated,</group>
+  </rule>
+
+  <rule id="100140" level="13">
+    <if_sid>550,554</if_sid>
+    <field name="file" type="pcre2">^/home/socagent/\.ssh/authorized_keys$</field>
+    <description>LAB: SSH authorized keys added or modified: $(file)</description>
+    <mitre>
+      <id>T1098.004</id>
+    </mitre>
+    <group>persistence,account_manipulation,ssh_authorized_keys,lab_validated,</group>
+  </rule>
+</group>

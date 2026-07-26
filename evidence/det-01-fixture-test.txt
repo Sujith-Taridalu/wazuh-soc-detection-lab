@@ -1,0 +1,28 @@
+DET-01 fixture validation
+Date: 2026-07-26
+Platform: Wazuh Manager 4.14.6
+Test tool: /var/ossec/bin/wazuh-logtest
+Custom rule: 100100
+
+Positive fixture:
+  Input: 8 invalid-user SSH events from source 192.168.90.50
+  Result: PASS (rule 100100 observed)
+
+Negative fixture:
+  Input: 8 invalid-user SSH events distributed across different source IPs
+  Result: PASS (rule 100100 absent)
+
+Rule syntax validation:
+  /var/ossec/bin/wazuh-analysisd -t
+  Result: PASS
+
+Post-restart health:
+  wazuh-manager: active
+  wazuh-indexer: active, green
+  filebeat: active
+  wazuh-dashboard: active
+  failed systemd units: 0
+
+Scope note:
+  This proves deterministic fixture behavior. It is not a live endpoint test,
+  so DET-01 remains fixture-tested and live_tested=false.

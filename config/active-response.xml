@@ -1,0 +1,15 @@
+<ossec_config>
+  <command>
+    <name>lab-stateful-response</name>
+    <executable>lab_stateful_response.py</executable>
+    <timeout_allowed>yes</timeout_allowed>
+  </command>
+
+  <active-response>
+    <disabled>no</disabled>
+    <command>lab-stateful-response</command>
+    <location>local</location>
+    <rules_id>100100</rules_id>
+    <timeout>15</timeout>
+  </active-response>
+</ossec_config>

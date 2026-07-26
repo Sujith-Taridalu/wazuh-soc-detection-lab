@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-07-26T17:07:11.739+0000",
+  "event_timestamp": "2026-07-26T17:07:11",
+  "agent": {
+    "id": "001",
+    "name": "linux-endpoint-01",
+    "ip": "192.168.90.133",
+    "labels": {
+      "data_classification": "lab-only",
+      "lab_role": "linux-endpoint"
+    }
+  },
+  "rule": {
+    "id": "100130",
+    "level": 12,
+    "description": "LAB: Protected configuration modified: /etc/wazuh-lab/protected.conf",
+    "mitre": {
+      "id": [
+        "T1565.001"
+      ],
+      "technique": [
+        "Stored Data Manipulation"
+      ]
+    }
+  },
+  "syscheck": {
+    "path": "/etc/wazuh-lab/protected.conf",
+    "mode": "whodata",
+    "event": "modified",
+    "sha256_before": "741f88078b57430abe4db7a67e2099dd734490ac75e1f61e7f46a9dab21a1a0d",
+    "sha256_after": "2446ee9bfd83fcd75843ac9199c1d353a21eb541e56d247bb3d8213ae93b73c4",
+    "changed_attributes": [
+      "size",
+      "mtime",
+      "md5",
+      "sha1",
+      "sha256"
+    ],
+    "diff": "mode changed from production to maintenance; change_ticket=LAB-DET08 added",
+    "audit": {
+      "login_user": "socagent",
+      "effective_user": "root",
+      "process": "/usr/bin/cp",
+      "parent_process": "/usr/bin/sudo"
+    }
+  },
+  "negative_control": {
+    "path": "/etc/wazuh-lab/benign.conf",
+    "default_fim_rule_observed": "550",
+    "custom_rule_100130_hits": 0
+  },
+  "indexer_hit_count_at_verification": 1,
+  "cleanup": {
+    "protected_sha256_restored": "741f88078b57430abe4db7a67e2099dd734490ac75e1f61e7f46a9dab21a1a0d",
+    "benign_sha256_restored": "418128ac12869cda31046760161a8770ee24e63359625849f3bd28a603b3bd13",
+    "verified": true
+  }
+}
