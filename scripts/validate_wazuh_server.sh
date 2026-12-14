@@ -9,6 +9,20 @@ if [[ "${EUID}" -ne 0 ]]; then
   exit 1
 fi
 
+# Credentials are passed to curl through mode-0600 config files (-K) in a
+# private temp directory, never as command-line arguments, so they cannot be
+# read from the process list. printf is a shell builtin and spawns no process.
+umask 077
+auth_dir="$(mktemp -d)"
+trap 'rm -rf "${auth_dir}"' EXIT
+
+write_curl_config() {
+  local file="$1" key="$2" value="$3"
+  value="${value//\\/\\\\}"
+  value="${value//\"/\\\"}"
+  printf '%s = "%s"\n' "${key}" "${value}" >"${file}"
+}
+
 for service in wazuh-indexer wazuh-manager filebeat wazuh-dashboard; do
   state="$(systemctl is-active "${service}")"
   printf 'service.%s=%s\n' "${service}" "${state}"
@@ -46,9 +60,10 @@ if [[ -z "${admin_password}" || -z "${api_username}" || -z "${api_password}" ]];
   exit 1
 fi
 
+write_curl_config "${auth_dir}/indexer.cfg" user "admin:${admin_password}"
 cluster_json="$(
   curl -fsSk \
-    -u "admin:${admin_password}" \
+    -K "${auth_dir}/indexer.cfg" \
     "https://127.0.0.1:9200/_cluster/health"
 )"
 
@@ -64,16 +79,18 @@ print(f"indexer.data_nodes={data['number_of_data_nodes']}")
 print(f"indexer.active_shards={data['active_shards']}")
 PY
 
+write_curl_config "${auth_dir}/api.cfg" user "${api_username}:${api_password}"
 token="$(
   curl -fsSk \
-    -u "${api_username}:${api_password}" \
+    -K "${auth_dir}/api.cfg" \
     -X POST \
     "https://127.0.0.1:55000/security/user/authenticate?raw=true"
 )"
 
+write_curl_config "${auth_dir}/token.cfg" header "Authorization: Bearer ${token}"
 api_json="$(
   curl -fsSk \
-    -H "Authorization: Bearer ${token}" \
+    -K "${auth_dir}/token.cfg" \
     "https://127.0.0.1:55000/"
 )"
 
